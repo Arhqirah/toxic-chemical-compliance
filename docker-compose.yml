@@ -58,6 +58,24 @@ services:
       - ./app:/app
     command: flask --app app run --host=0.0.0.0 --port=5000 --debug
 
+  # Optional: phpMyAdmin to look at the database in the browser.
+  # Not started by a plain "docker compose up" - only with:
+  #   docker compose --profile tools up
+  # Open http://localhost:8080 and log in with tc_admin (see .env).
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    profiles: ["tools"]
+    environment:
+      PMA_HOST: db
+    ports:
+      # 127.0.0.1 = only reachable from this computer, not the whole network
+      - "127.0.0.1:8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend
+
 volumes:
   db_data:
 
