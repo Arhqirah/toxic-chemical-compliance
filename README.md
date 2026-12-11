@@ -21,6 +21,16 @@ Prototype of a compliance app for Toxic Chemical Industrie A/S: safe storage of 
    ```
 4. Open http://localhost:5000. You should see 4 sites with 5 warehouses each.
 
+### Look at the database with phpMyAdmin (optional)
+
+phpMyAdmin is not started by default. Start it together with the rest:
+
+```bash
+docker compose --profile tools up --build
+```
+
+Open http://localhost:8080 and log in as `tc_admin` with the `DB_ADMIN_PASSWORD` from your `.env`. It is only reachable from your own computer.
+
 ### Reset the database
 
 The files in `db/` only run the first time the database starts. To run them again (for example after changing the schema), delete the volume:
